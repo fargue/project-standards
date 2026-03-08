@@ -30,12 +30,18 @@ if [ -f "$TARGET_DIR/.cursorrules.local" ]; then
     echo "Appended local rules from .cursorrules.local"
 fi
 
-# Apply .editorconfig if it doesn't exist
-if [ ! -f "$TARGET_DIR/.editorconfig" ]; then
-    echo "Copying standard .editorconfig to $TARGET_DIR..."
-    cp "$STANDARDS_DIR/.editorconfig" "$TARGET_DIR/.editorconfig"
-else
-    echo ".editorconfig already exists in target directory. Skipping..."
+echo "Generating .editorconfig in $TARGET_DIR..."
+
+# Start with the global config
+cat "$STANDARDS_DIR/.editorconfig" > "$TARGET_DIR/.editorconfig"
+
+# If a local config file exists, append it to the global config
+if [ -f "$TARGET_DIR/.editorconfig.local" ]; then
+    echo "" >> "$TARGET_DIR/.editorconfig"
+    echo "# --- Local Project Rules ---" >> "$TARGET_DIR/.editorconfig"
+    echo "" >> "$TARGET_DIR/.editorconfig"
+    cat "$TARGET_DIR/.editorconfig.local" >> "$TARGET_DIR/.editorconfig"
+    echo "Appended local rules from .editorconfig.local"
 fi
 
 # Apply .gitignore if it doesn't exist
@@ -43,7 +49,8 @@ if [ ! -f "$TARGET_DIR/.gitignore" ]; then
     echo "Copying standard .gitignore to $TARGET_DIR..."
     cp "$STANDARDS_DIR/.gitignore" "$TARGET_DIR/.gitignore"
     # append the .cursorrules file to the target directory .gitignore
-    cat ".cursorrules" >> "$TARGET_DIR/.gitignore"
+    echo ".cursorrules" >> "$TARGET_DIR/.gitignore"
+    echo ".editorconfig" >> "$TARGET_DIR/.gitignore"
 else
     echo ".gitignore already exists in target directory. Skipping..."
 fi

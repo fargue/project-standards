@@ -18,3 +18,8 @@ Before generating any `git commit` commands or assisting with a commit, you MUST
 1. Scan all staged or modified files for sensitive information before committing.
 2. Look for hardcoded passwords, API keys, private keys, authentication tokens, and internal IPs.
 3. If any secrets or sensitive information are detected, HALT the commit immediately and notify the user to either remove them, use environment variables, or store them in a `.env` file that is in `.gitignore`.
+
+## 4. Configuration File Deduplication
+
+- When modifying or generating `.gitignore` or `.editorconfig` files, ALWAYS scan their contents to ensure you are not adding duplicate entries or rules.
+- Consolidate redundant rules where applicable.
