@@ -1,8 +1,11 @@
 #!/bin/sh
 set -e
 
-# Get the absolute path to this project-standards directory
-STANDARDS_DIR=$(cd "$(dirname "$0")" && pwd)
+# Get the absolute path to this project-standards directory, resolving symlinks
+SCRIPT_PATH=$(readlink -f "$0")
+STANDARDS_DIR=$(dirname "$SCRIPT_PATH")
+
+echo "Using STANDARDS_DIR: $STANDARDS_DIR"
 
 TARGET_DIR=${1:-$PWD}
 
@@ -39,9 +42,10 @@ fi
 if [ ! -f "$TARGET_DIR/.gitignore" ]; then
     echo "Copying standard .gitignore to $TARGET_DIR..."
     cp "$STANDARDS_DIR/.gitignore" "$TARGET_DIR/.gitignore"
+    # append the .cursorrules file to the target directory .gitignore
+    cat ".cursorrules" >> "$TARGET_DIR/.gitignore"
 else
     echo ".gitignore already exists in target directory. Skipping..."
 fi
 
 echo "Standards properly applied. $TARGET_DIR is now protected by global AI rules."
-
