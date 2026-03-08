@@ -1,0 +1,20 @@
+# AI Standards
+
+Before generating any `git commit` commands or assisting with a commit, you MUST perform the following checks:
+
+## 1. Markdown Linting
+
+1. Identify any `.md` files that have been staged or modified.
+2. Check them for Markdown lint violations (e.g., trailing spaces, multiple consecutive blank lines, missing empty lines around headers) according to standard markdownlint rules.
+3. Automatically fix the violations before proceeding with the commit.
+4. If a violation cannot be automatically fixed, halt the commit process and notify the user.
+
+## 2. Shell Script Validation
+
+- Ensure all new or modified `.sh` files have the `#!/bin/sh` shebang and `set -e` at the top for safety.
+
+## 3. Secret and Sensitive Information Scanning
+
+1. Scan all staged or modified files for sensitive information before committing.
+2. Look for hardcoded passwords, API keys, private keys, authentication tokens, and internal IPs.
+3. If any secrets or sensitive information are detected, HALT the commit immediately and notify the user to either remove them, use environment variables, or store them in a `.env` file that is in `.gitignore`.
